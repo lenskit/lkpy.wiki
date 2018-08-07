@@ -2,6 +2,8 @@ We try to make LKPY usable in a wide range of test environments.  Some of these 
 
 Our basic target is to support Python version 3.5 and later on Windows, macOS, and Linux.  We optimize for Conda-based installs, but LKPY should work in any supported Python environment.  This optimization priority means that we are fine with optimizations that work in Conda-provided Python environments but are harder to get working in other settings.
 
+Our minimum Python version is the latest available in default repositories for the current stable or long-term support release of the major Linux distributions (Ubuntu, CentOS/RHEL, and Debian).  Since RHEL7 does not ship Python 3, we use the version in EPEL as our baseline.  As of August 2018, this means we support Python 3.5, the latest shipped in Debian Stretch.
+
 ## Linux
 
 Pythons:
