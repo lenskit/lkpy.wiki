@@ -47,3 +47,9 @@ Potential future Pythons to target:
 - Vanilla Python 3.5–3.7 (from pyenv?), system `clang`, no OpenMP
 
 CI runs in Conda Python 3.6 with `USE_OPENMP=intel`.
+
+## Test Configurations
+
+- OpenMP build with full parallelism
+- OpenMP build with `OMP_NUM_THEADS=1`
+- Single-threaded (`USE_OPENMP=no`) build
