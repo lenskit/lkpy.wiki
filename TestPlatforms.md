@@ -8,7 +8,7 @@ Our minimum Python version is the latest available in default repositories for t
 
 Pythons:
 
-- Conda Python 3.5–3.7, Conda GCC
+- Conda Python 3.6–3.7, Conda GCC
 - System Python (when >= 3.5), System GCC
 - Vanilla Python 3.5–3.7 (with [pyenv](https://github.com/pyenv/pyenv) or [Docker](http://hub.docker.com/_/python)), System GCC
 
@@ -20,36 +20,21 @@ Distributions:
 - Latest RHEL/CentOS with Python from EPEL
 - Alpine is nice-to-have but not currently tested
 
-CI runs Vanilla Python 3.5-3.6 and Conda Python 3.6–3.7 on Debian Stretch. Test coverage is from Conda Python 3.6.
+CI runs Vanilla Python 3.5-3.7 and Conda Python 3.6–3.7 on Ubuntu 16.04.
 
 ## Windows
 
-On Windows, the Cython code needs to be compiled with Visual Studio 2015 or better.
-
 Pythons:
 
-- Conda Python 3.5–3.7
-- Vanilla Python 3.5–3.7 ([Scoop](https://scoop.sh) is useful for installing)
-
-CI runs Conda Python 3.6.
+- Conda Python 3.6–3.7
+- Vanilla Python 3.6–3.7 ([Scoop](https://scoop.sh) is useful for installing)
 
 ## macOS
 
-OpenMP support on macOS is finicky and dependent on compiler/OpenMP/mkl matches.
-
 Pythons:
 
-- Conda Python 3.5–3.7, Conda clang; parallel builds require `USE_OPENMP=intel` and `llvm-openmp`
-- MacPorts Python 3.5–3.7, MacPorts GCC, GNU OpenMP
+- Conda Python 3.6–3.7
 
 Potential future Pythons to target:
 - Homebrew Python
 - Vanilla Python 3.5–3.7 (from pyenv?), system `clang`, no OpenMP
-
-CI runs in Conda Python 3.6 with `USE_OPENMP=intel`.
-
-## Test Configurations
-
-- OpenMP build with full parallelism
-- OpenMP build with `OMP_NUM_THEADS=1`
-- Single-threaded (`USE_OPENMP=no`) build
