@@ -18,3 +18,13 @@ Put that in whatever shell scripts you use to launch LensKit. You can also set i
 
     import os
     os.environ['MKL_THREADING_LAYER'] = 'tbb'
+
+## Control LensKit's thread count
+
+LensKit uses Numba for multithreaded training, so the `NUMBA_NUM_THREADS` environment variable controls its parallelism. Unfortunately, JobLib does _not_ set this variable.
+
+Other multiprocessing is done by JobLib, and is controlled by `n_jobs` parameters to batch evaluation methods.
+
+LensKit also uses MKL, so `MKL_NUM_THREADS` controls the internal MKL parallelism.
+
+When both LensKit and MKL are using TBB, you don't have to worry about LensKit's threads and MKL's threads competing with each other - they'll run in the same thread pool.  You do need to worry about JobLib-level parallelism combining with internal parallelism to oversubscribe the CPU.  If you are using JobLib to train algorithms in parallel, make sure that `NUMBA_NUM_THREADS` times the Joblib job count is no more than your CPU count.
