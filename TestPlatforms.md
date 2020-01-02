@@ -16,7 +16,7 @@ This results in the following support matrix, all tested via CI:
 | -------- | ------ | ------- | ----- |
 | Linux | Vanilla | 3.6 | |
 | Linux | Vanilla | 3.7 | |
-| Linux | Vanilla | 3.9 | Disabled pending llvmlite |
+| Linux | Vanilla | 3.8 | Disabled pending llvmlite |
 | Linux | Conda | 3.6 | |
 | Linux | Conda | 3.7 | |
 | Linux | Conda | 3.8 | |
