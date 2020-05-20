@@ -1,0 +1,61 @@
+# Development Workflow
+
+The LensKit development workflow is based on branches and pull requests.  With few exceptions, the main repository (this one) only contains released branches; all in-progress work is in branches in developer forks.
+
+We strongly recommend that you *not* develop on `master`, even in your own fork.  Develop on a branch, push the branch to your fork, and submit a PR from there. Keep your `master` tracking upstream `master`.
+
+## Terms
+
+**Upstream**: the main LensKit repository (this one)
+
+**`master`**: the main development branch
+
+**`fork`**: your own fork of the repository (e.g. <https://github.com/mdekstrand/lkpy>).
+
+## First Time
+
+Here is what you need to do to be ready to develop on LensKit:
+
+1.  Fork LensKit to your GitHub account (click the 'Fork' button)
+2.  Clone *your* repository:
+
+        git clone https://github.com/MyUser/lkpy.git
+        cd lkpy
+
+3.  Add the LensKit upstream as a second origin:
+
+        git remote add upstream https://github.com/lenskit/lkpy.git
+        git fetch upstream
+
+4.  Set up your Conda environment:
+
+        conda env create -f dev-env-py37.yml
+
+Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Step 4 should be repeated whenever the dev environment updates (the `.yml` file changes).
+
+## Starting a Change Set
+
+Here are the steps to start a new set of changes:
+
+1.  Update your `master` branch:
+
+        git checkout master
+        git pull
+        git pull upstream master
+        git push
+
+2.  Create your new branch:
+
+        git checkout -b feature/my-new-thing
+
+3.  Do your work, commit changes, etc.
+
+4.  Push:
+
+        git push -u origin feature/my-new-thing
+
+5.  Create a pull request by visiting <https://github.com/lenskit/lkpy> and creating a PR from your new branch.
+
+6.  Repeat 3 and 4 as needed to fix issues, address review comments, etc.
+
+7.  We merge the PR!
