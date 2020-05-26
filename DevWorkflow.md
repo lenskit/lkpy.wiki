@@ -59,3 +59,9 @@ Here are the steps to start a new set of changes:
 6.  Repeat 3 and 4 as needed to fix issues, address review comments, etc.
 
 7.  We merge the PR!
+
+## Running the Tests
+
+It's useful to run the tests locally, to make sure that the code works at least on your machine before submitting the PR.
+
+    python -m pytest tests
