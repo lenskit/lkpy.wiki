@@ -9,3 +9,5 @@ Follow the instructions in [DevWorkflow](DevWorkflow) to get the source code and
 Any decent Python editor should be fine.  [Visual Studio Code](https://code.visualstudio.com) is known to work particularly well; we recommend installing the EditorConfig and Python extensions.
 
 We include a `.editorconfig` file in the repository to help auto-configure any editor that supports editorconfig.
+
+We lint with Flake8, and include configuration files for it.
