@@ -2,13 +2,13 @@
 
 The LensKit development workflow is based on branches and pull requests.  With few exceptions, the main repository (this one) only contains released branches; all in-progress work is in branches in developer forks.
 
-We strongly recommend that you *not* develop on `master`, even in your own fork.  Develop on a branch, push the branch to your fork, and submit a PR from there. Keep your `master` tracking upstream `master`.
+We strongly recommend that you *not* develop on `main`, even in your own fork.  Develop on a branch, push the branch to your fork, and submit a PR from there. Keep your `main` tracking upstream `main`.
 
 ## Terms
 
 **Upstream**: the main LensKit repository (this one)
 
-**`master`**: the main development branch
+**`main`**: the main development branch
 
 **`fork`**: your own fork of the repository (e.g. <https://github.com/mdekstrand/lkpy>).
 
@@ -37,11 +37,11 @@ Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer
 
 Here are the steps to start a new set of changes:
 
-1.  Update your `master` branch:
+1.  Update your `main` branch:
 
-        git checkout master
+        git checkout main
         git pull
-        git pull upstream master
+        git pull upstream main
         git push
 
 2.  Create your new branch:
