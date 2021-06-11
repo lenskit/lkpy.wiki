@@ -32,7 +32,7 @@ Here is what you need to do to be ready to develop on LensKit:
         pip install flit_core packaging
         python build-tools/flit-conda.py --create-env --python-version 3.8
 
-Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Step 4 should be repeated whenever the dev environment updates (the `.yml` file changes).
+Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Step 4 should be repeated whenever the dev environment updates (the `pyproject.toml` file changes).
 
 ## Starting a Change Set
 
