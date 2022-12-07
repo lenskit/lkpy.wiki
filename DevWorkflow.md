@@ -27,12 +27,25 @@ Here is what you need to do to be ready to develop on LensKit:
         git remote add upstream https://github.com/lenskit/lkpy.git
         git fetch upstream
 
-4.  Set up your Conda environment:
+4.  Set up the Conda *bootstrap* environment for setting up LensKit dev locks:
 
-        pip install flit_core packaging
-        python build-tools/flit-conda.py --create-env --python-version 3.8
+        conda env create -n lkboot -f https://raw.githubusercontent.com/lenskit/lkbuild/main/boot-env.yml
 
-Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Step 4 should be repeated whenever the dev environment updates (the `pyproject.toml` file changes).
+    See [lkbuild](https://github.com/lenskit/lkbuild) for more details on this.
+
+5.  Solve the environment for LensKit development; the following builds with Python 3.10 and no extras besides development utilities:
+
+        lkbuild dev-lock -v 3.10 --env-file
+
+6.  Create the Conda environment; for example on Linux:
+
+        conda env create -n lkpy -f conda-linux-64.lock.yml
+
+7.  Activate the dev environment:
+
+        conda activate lkpy
+
+Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Steps 4-7 should be repeated whenever the dev environment updates (the `pyproject.toml` file changes).
 
 ## Starting a Change Set
 
