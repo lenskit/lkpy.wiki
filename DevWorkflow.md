@@ -12,40 +12,59 @@ We strongly recommend that you *not* develop on `main`, even in your own fork.  
 
 **`fork`**: your own fork of the repository (e.g. <https://github.com/mdekstrand/lkpy>).
 
+## Required Software
+
+The easiest way to get started is either to use your editor or IDE's GitHub support, or to use the [GitHub CLI][gh]. We manage development dependencies with [Pixi][pixi], so you need to install that as well.  You also need Git.
+
+[gh]: https://cli.github.com/
+[pixi]: https://pixi.sh
+
+### Mac OS
+
+All required packages are available in Homebrew:
+
+```console
+$ brew install git gh pixi
+```
+
+### Windows
+
+All required dependencies are available via WinGet:
+
+```console
+PS> winget install Git.Git
+PS> winget install GitHub.cli
+PS> winget install prefix-dev.pixi
+```
+
+You need to restart your terminal after running these commands to ensure your search paths are updated.
+
+### Linux
+
+Git is available from your system package manager; follow install instructions on their home pages for [GitHub CLI][gh] and [Pixi][pixi].
+
 ## First Time
 
 Here is what you need to do to be ready to develop on LensKit:
 
 1.  Fork LensKit to your GitHub account (click the 'Fork' button)
-2.  Clone *your* repository:
+2.  Clone your repository and set up upstream:
 
-        git clone https://github.com/MyUser/lkpy.git
-        cd lkpy
+    ```console
+    gh repo clone myuser/lkpy
+    ```
 
-3.  Add the LensKit upstream as a second origin:
+3.  Install and activate the dev environment:
 
-        git remote add upstream https://github.com/lenskit/lkpy.git
-        git fetch upstream
+    ```console
+    pixi shell -e dev-full
+    ```
 
-4.  Set up the Conda *bootstrap* environment for setting up LensKit dev locks:
+The `pixi shell` line will install the environment and spawn a new shell with it active. You can then run commands like `pytest` from this shell, and you can set the installed environment (under `.pixi/envs/dev-full`) as your interpreter in VS Code.  Running `exit` will return you to the parent shell.
 
-        conda env create -n lkboot -f https://raw.githubusercontent.com/lenskit/lkbuild/main/boot-env.yml
-
-    See [lkbuild](https://github.com/lenskit/lkbuild) for more details on this.
-
-5.  Solve the environment for LensKit development; the following builds with Python 3.10 and no extras besides development utilities:
-
-        lkbuild dev-lock -v 3.10 --env-file
-
-6.  Create the Conda environment; for example on Linux:
-
-        conda env create -n lkpy -f conda-linux-64.lock.yml
-
-7.  Activate the dev environment:
-
-        conda activate lkpy
-
-Step 1 is a one-time operation. Repeat steps 2 and 3 on each additional computer where you want to do LensKit development. Steps 4-7 should be repeated whenever the dev environment updates (the `pyproject.toml` file changes).
+> [!NOTE]
+>
+> The `dev-full` environment does not work on Windows, as `hpfrec` is only packaged for Linux and macOS at present.  Use the `dev-core` environment instead.
 
 ## Starting a Change Set
 
