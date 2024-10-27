@@ -54,17 +54,31 @@ Here is what you need to do to be ready to develop on LensKit:
     gh repo clone myuser/lkpy
     ```
 
-3.  Install and activate the dev environment:
+3.  Install the dev environment:
 
     ```console
     pixi shell -e dev-full
     ```
 
-The `pixi shell` line will install the environment and spawn a new shell with it active. You can then run commands like `pytest` from this shell, and you can set the installed environment (under `.pixi/envs/dev-full`) as your interpreter in VS Code.  Running `exit` will return you to the parent shell.
+4.  Set up the pre-commit hooks to help ensure code quality before submitting PRs:
+
+    ```console
+    pixi run -e dev-full pre-commit install
+    ```
 
 > [!NOTE]
 >
 > The `dev-full` environment does not work on Windows, as `hpfrec` is only packaged for Linux and macOS at present.  Use the `dev-core` environment instead.
+
+You can then run commands within the dev environment(s) with `pixi run`, and spawn a new shell for LensKit work with:
+
+```console
+pixi shell -e dev-full
+```
+
+The `pixi shell` line will install the environment and spawn a new shell with it active. You can then run commands like `pytest` from this shell.  Running `exit` will return you to the parent shell.
+
+You can also set the installed environment (under `.pixi/envs/dev-full` or `.pixi/envs/dev-core`) as your interpreter in VS Code.
 
 ## Starting a Change Set
 
